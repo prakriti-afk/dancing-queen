@@ -1,6 +1,6 @@
 # Dancing Queen: freestyle dance coach
 
-A browser app that judges freestyle dance. Record yourself with the camera while a YouTube song plays, or upload a video.
+A browser app that judges freestyle dance. Record yourself with the front or back camera while a YouTube song plays.
 The app tracks your body (MediaPipe pose), listens for the beat, scores musicality (40%), vocabulary, technique and
 execution (20% each) out of 10, and shows up to five slow-motion review clips with a blue stick figure (you) and a
 yellow one (the improved move).

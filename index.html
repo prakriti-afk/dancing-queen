@@ -15,6 +15,7 @@
 :root{color-scheme:light;--cream:#fbe9de;--card:#fff8f3;--ink:#1d1420;--muted:#5f5363;--line:#ead3c6;--purple:#920bad;--red:#e54c4e;--blue:#54acf3;--green:#017149;--yellow:#f4d558;
   --head:Troika,"League Spartan",Impact,sans-serif;--sub:"League Spartan",system-ui,sans-serif;--body:"Edu QLD Beginner",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 h1{font:clamp(40px,7vw,64px)/1 var(--head);letter-spacing:.01em}
@@ -97,13 +98,14 @@ label.tog{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font
 .mode{border:2px solid var(--purple);background:none;color:var(--purple);border-radius:999px;padding:10px 22px;min-height:48px;font:700 17px var(--sub)}
 .mode[aria-pressed=true]{background:var(--purple);color:var(--cream)}
 .capture{display:grid;gap:12px;margin-top:clamp(20px,3vw,32px)}
-#panel-record{display:grid;gap:12px}#panel-record[hidden],#panel-upload[hidden]{display:none}
+#panel-record{display:grid;gap:12px}
 input[type=url]{flex:1 1 260px;font:16px var(--body);padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .msg{margin:0;color:var(--muted);min-height:1.4em}.msg.bad{color:var(--red);font-weight:600}
 .camstage{position:relative;background:#140d17 url(pattern-purple-blue.webp) center/cover;border-radius:20px;overflow:hidden;aspect-ratio:16/9;max-height:75vh;display:grid;place-items:center}
 .camstage::after{content:"Your camera will show here";color:var(--cream);font:700 18px var(--sub);background:rgba(20,13,23,.7);padding:10px 18px;border-radius:999px}
 .camstage.on{background:#140d17}.camstage.on::after{display:none}
-.camstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+.camstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.camstage.mirror video{transform:scaleX(-1)}
+.facing{display:inline-flex;border:2px solid var(--purple);border-radius:999px;overflow:hidden}.facing button{border:0;background:none;color:var(--purple);padding:10px 18px;min-height:48px;font:700 16px var(--sub)}.facing button[aria-pressed=true]{background:var(--purple);color:var(--cream)}
 .count{position:absolute;inset:0;display:grid;place-items:center;font:clamp(120px,30vw,260px)/1 var(--head);color:var(--yellow);text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .recdot{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font:700 15px var(--sub);padding:6px 14px;border-radius:999px}
 .ytbox{width:200px;height:200px;border-radius:12px;overflow:hidden}
@@ -121,11 +123,7 @@ input[type=url]{flex:1 1 260px;font:16px var(--body);padding:11px 14px;border-ra
   <div class="wrap intro">
     <div>
       <h1>Dance coach</h1>
-      <p>Record yourself freestyling to a song from YouTube, or upload a video. The app traces your body, listens to the music and scores your musicality, vocabulary, technique and execution out of 10, then shows you up to five clips with the moves to work on.</p>
-      <div class="modes" role="group" aria-label="How to add your dance">
-        <button id="mode-record" class="mode" type="button" aria-pressed="true">Record now</button>
-        <button id="mode-upload" class="mode" type="button" aria-pressed="false">Upload a video</button>
-      </div>
+      <p>Record yourself freestyling to a song from YouTube. The app traces your body, listens to the music and scores your musicality, vocabulary, technique and execution out of 10, then shows you up to five clips with the moves to work on.</p>
     </div>
     <svg class="figure" viewBox="0 0 300 340" aria-hidden="true">
       <line class="floor" x1="10" y1="326" x2="290" y2="326"/>
@@ -148,18 +146,10 @@ input[type=url]{flex:1 1 260px;font:16px var(--body);padding:11px 14px;border-ra
       <div id="camstage" class="camstage"><video id="cam" muted playsinline autoplay></video>
         <div id="count" class="count" hidden></div><span id="recdot" class="recdot" hidden></span></div>
       <div id="ytbox" class="ytbox" hidden><div id="ytplayer"></div></div>
-      <div class="row"><button id="camon" class="big" type="button">Turn on camera</button><button id="rec" class="big rec" type="button" hidden>Record</button><button id="stop" class="big" type="button" hidden>Stop</button></div>
+      <div class="row"><div id="facing" class="facing" role="group" aria-label="Which camera">
+          <button type="button" data-f="user" aria-pressed="true">Front camera</button><button type="button" data-f="environment" aria-pressed="false">Back camera</button></div>
+        <button id="camon" class="big" type="button">Turn on camera</button><button id="camoff" class="ghost" type="button" hidden>Change camera</button><button id="rec" class="big rec" type="button" hidden>Record</button><button id="stop" class="big" type="button" hidden>Stop</button></div>
       <p id="recmsg" class="msg" aria-live="polite"></p>
-    </div>
-    <div id="panel-upload" hidden>
-        <form id="form">
-        <label class="drop"><b>Choose your dance video</b><span>MP4, MOV or WebM, up to 2 minutes. Film your whole body, with only you in frame.</span><span class="fname"></span>
-          <input id="video" type="file" accept="video/*" required></label>
-        <div class="row">
-          <input id="style" type="text" placeholder="Dance style (optional), e.g. hip hop, popping, house" aria-label="Dance style">
-          <button id="go" type="submit">Analyse my dance</button>
-        </div>
-      </form>
     </div>
     <div id="progress" hidden><div id="bar"></div></div>
     <p id="status" aria-live="polite"></p>
