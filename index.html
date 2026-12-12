@@ -98,7 +98,7 @@ label.tog{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font
 .mode{border:2px solid var(--purple);background:none;color:var(--purple);border-radius:999px;padding:10px 22px;min-height:48px;font:700 17px var(--sub)}
 .mode[aria-pressed=true]{background:var(--purple);color:var(--cream)}
 .capture{display:grid;gap:12px;margin-top:clamp(20px,3vw,32px)}
-#panel-record{display:grid;gap:12px}
+#panel-record{display:grid;gap:12px}#panel-record[hidden],#panel-upload[hidden]{display:none}
 input[type=url]{flex:1 1 260px;font:16px var(--body);padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .msg{margin:0;color:var(--muted);min-height:1.4em}.msg.bad{color:var(--red);font-weight:600}
 .camstage{position:relative;background:#140d17 url(pattern-purple-blue.webp) center/cover;border-radius:20px;overflow:hidden;aspect-ratio:16/9;max-height:75vh;display:grid;place-items:center}
@@ -123,7 +123,11 @@ input[type=url]{flex:1 1 260px;font:16px var(--body);padding:11px 14px;border-ra
   <div class="wrap intro">
     <div>
       <h1>Dance coach</h1>
-      <p>Record yourself freestyling to a song from YouTube. The app traces your body, listens to the music and scores your musicality, vocabulary, technique and execution out of 10, then shows you up to five clips with the moves to work on.</p>
+      <p>Record yourself freestyling to a song from YouTube, or upload a video. The app traces your body, listens to the music and scores your musicality, vocabulary, technique and execution out of 10, then shows you up to five clips with the moves to work on.</p>
+      <div class="modes" role="group" aria-label="How to add your dance">
+        <button id="mode-record" class="mode" type="button" aria-pressed="true">Record now</button>
+        <button id="mode-upload" class="mode" type="button" aria-pressed="false">Upload a video</button>
+      </div>
     </div>
     <svg class="figure" viewBox="0 0 300 340" aria-hidden="true">
       <line class="floor" x1="10" y1="326" x2="290" y2="326"/>
@@ -150,6 +154,16 @@ input[type=url]{flex:1 1 260px;font:16px var(--body);padding:11px 14px;border-ra
           <button type="button" data-f="user" aria-pressed="true">Front camera</button><button type="button" data-f="environment" aria-pressed="false">Back camera</button></div>
         <button id="camon" class="big" type="button">Turn on camera</button><button id="camoff" class="ghost" type="button" hidden>Change camera</button><button id="rec" class="big rec" type="button" hidden>Record</button><button id="stop" class="big" type="button" hidden>Stop</button></div>
       <p id="recmsg" class="msg" aria-live="polite"></p>
+    </div>
+    <div id="panel-upload" hidden>
+        <form id="form">
+        <label class="drop"><b>Choose your dance video</b><span>MP4, MOV or WebM, up to 2 minutes. Film your whole body, with only you in frame.</span><span class="fname"></span>
+          <input id="video" type="file" accept="video/*" required></label>
+        <div class="row">
+          <input id="style" type="text" placeholder="Dance style (optional), e.g. hip hop, popping, house" aria-label="Dance style">
+          <button id="go" type="submit">Analyse my dance</button>
+        </div>
+      </form>
     </div>
     <div id="progress" hidden><div id="bar"></div></div>
     <p id="status" aria-live="polite"></p>
